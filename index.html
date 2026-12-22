@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Brand Name — Smart Home Automation India</title>
+  <style>
+    :root {
+      /* Change these colors anytime to match your brand */
+      --bg-page: #f4f7f9;
+      --bg-surface: #ffffff;
+      --text-main: #102a43;
+      --text-muted: #486581;
+      --accent: #0e7490;
+      --accent-hover: #155e75;
+      --border: #d9e2ec;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
+    }
+
+    .page-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .brand img {
+      height: 40px;
+      width: auto;
+      max-width: 165px;
+      object-fit: contain;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 600;
+      padding: 9px 15px;
+      border-radius: 8px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    nav a:hover,
+    nav a.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    main {
+      padding: 40px 0 72px;
+    }
+
+    .page-view {
+      display: none;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    .hero-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 32px;
+      box-shadow: 0 6px 24px rgba(16, 42, 67, 0.04);
+    }
+
+    .hero-card img {
+      width: 100%;
+      height: 400px; /* Increase this number (e.g. 520px) for a bigger banner */
+      object-fit: cover;
+      display: block;
+      background: #e2e8f0;
+    }
+
+    .hero-body {
+      padding: 36px;
+    }
+
+    .hero-body h1 {
+      font-size: 2.1rem;
+      line-height: 1.22;
+      margin-bottom: 12px;
+      max-width: 780px;
+    }
+
+    .hero-body p {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+      max-width: 720px;
+      margin-bottom: 22px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 11px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      margin-right: 10px;
+      margin-top: 6px;
+    }
+
+    .btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-outline {
+      background: var(--bg-surface);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-page);
+    }
+
+    .section-band {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      margin-top: 28px;
+    }
+
+    .section-title {
+      font-size: 1.35rem;
+      margin-bottom: 8px;
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+      margin-top: 24px;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+
+    .card img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      display: block;
+      background: #e2e8f0;
+    }
+
+    .card h2,
+    .card h3 {
+      margin-bottom: 8px;
+      font-size: 1.15rem;
+    }
+
+    .card p,
+    .card li {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    ul {
+      padding-left: 18px;
+      margin-top: 10px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    form {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      max-width: 600px;
+      display: grid;
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 5px;
+      font-size: 0.92rem;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      color: var(--text-main);
+      background: #ffffff;
+    }
+
+    footer {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      padding: 24px 0;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="page-container nav-wrap">
+      <a href="#home" class="brand" data-page="home">
+        <img src="assets/images/logo.png" alt="Company Logo" />
+        <span>Aurixon Automation</span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active" data-page="home">Home</a>
+        <a href="#products" class="nav-link" data-page="products">Products</a>
+        <a href="#about" class="nav-link" data-page="about">About &amp; Compliance</a>
+        <a href="#contact" class="nav-link" data-page="contact">Contact &amp; Orders</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <!-- HOME VIEW -->
+    <section id="view-home" class="page-view active">
+      <div class="hero-card">
+        <img src="assets/images/banner.jpg" alt="Smart Home Automation Banner" />
+        <div class="hero-body">
+          <h1>Smart Home Automation Designed for Indian Homes</h1>
+          <p>
+            Clean touch and modular control, everyday schedules, and room scenes built for homeowners,
+            interior designers, and builders across India.
+          </p>
+          <a href="#products" class="btn" data-page="products">Explore Products</a>
+          <a href="#contact" class="btn btn-outline" data-page="contact">Get in Touch</a>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Indian Switchboard Fit</h3>
+          <p>Add details for your modular formats, switch gangs, and home wiring compatibility.</p>
+        </div>
+        <div class="card">
+          <h3>App &amp; Voice Convenience</h3>
+          <p>Highlight room control, daily routines, timers, and voice assistant support.</p>
+        </div>
+        <div class="card">
+          <h3>Home &amp; Project Ready</h3>
+          <p>Share how you serve apartments, villas, interior studios, and bulk project buyers.</p>
+        </div>
+      </div>
+
+      <!-- Extra section to make the Home page bigger and more informative -->
+      <div class="section-band">
+        <h2 class="section-title">How It Works for Your Home</h2>
+        <p class="section-subtitle">Duplicate or expand blocks like this whenever you want a longer, fuller page.</p>
+        <div class="grid">
+          <div class="card">
+            <h3>1. Choose Your Setup</h3>
+            <p>Select smart switches, smart plugs, and sensors based on each room's needs.</p>
+          </div>
+          <div class="card">
+            <h3>2. Connect &amp; Automate</h3>
+            <p>Group lights, fans, and appliances into morning, evening, or away scenes.</p>
+          </div>
+          <div class="card">
+            <h3>3. Control From Anywhere</h3>
+            <p>Manage rooms from your phone or wall panel with reliable day-to-day operation.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTS VIEW -->
+    <section id="view-products" class="page-view">
+      <div class="hero-card">
+        <div class="hero-body">
+          <h1>Smart Home Products</h1>
+          <p>Add your actual product models, electrical ratings, finishes, and India availability here.</p>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <img src="assets/images/switch.jpg" alt="Smart Touch Switch" />
+          <h2>Smart Touch &amp; Modular Switches</h2>
+          <p>Describe gang options, fan/light loads, and glass or modular frame styles.</p>
+          <ul>
+            <li>Touch &amp; mobile app control</li>
+            <li>Schedules &amp; room scenes</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <img src="assets/images/plug.jpg" alt="Smart Plug" />
+          <h2>Smart Plugs &amp; Controllers</h2>
+          <p>Add current ratings, appliance use cases, and setup details.</p>
+          <ul>
+            <li>Quick plug-in installation</li>
+            <li>Remote switching &amp; timers</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <img src="assets/images/sensor.jpg" alt="Smart Sensor" />
+          <h2>Sensors &amp; Accessories</h2>
+          <p>Add motion, door, or environmental sensors and automation triggers.</p>
+          <ul>
+            <li>Automated room triggers</li>
+            <li>Alerts &amp; routines</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT & COMPLIANCE VIEW -->
+    <section id="view-about" class="page-view">
+      <div class="hero-card">
+        <div class="hero-body">
+          <h1>About Us &amp; Compliance</h1>
+          <p>Add your registered business details, office location, trade registrations, and warranty terms.</p>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h2>Business &amp; Trade Details</h2>
+          <ul>
+            <li>Company Name &amp; Registered Address</li>
+            <li>GSTIN &amp; IEC details</li>
+            <li>Warranty &amp; customer support policy</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h2>Regulatory &amp; Quality</h2>
+          <ul>
+            <li>WPC wireless approval details where applicable</li>
+            <li>BIS &amp; CPCB EPR compliance per product category</li>
+            <li>Quality checks &amp; inspection standards</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT VIEW -->
+    <section id="view-contact" class="page-view">
+      <div class="hero-card">
+        <div class="hero-body">
+          <h1>Contact Us</h1>
+          <p>Add your phone/WhatsApp, email address, and city so customers and partners can reach you.</p>
+        </div>
+      </div>
+
+      <!-- Replace YOUR_FORM_ENDPOINT with your form handler URL (such as Formspree or Web3Forms) -->
+      <form action="YOUR_FORM_ENDPOINT" method="POST">
+        <div>
+          <label for="name">Full Name</label>
+          <input id="name" name="name" type="text" required />
+        </div>
+        <div>
+          <label for="phone">Phone / WhatsApp</label>
+          <input id="phone" name="phone" type="text" required />
+        </div>
+        <div>
+          <label for="email">Email Address</label>
+          <input id="email" name="email" type="email" required />
+        </div>
+        <div>
+          <label for="type">Inquiry Type</label>
+          <select id="type" name="type">
+            <option value="Home Automation">Home Automation</option>
+            <option value="Dealer / Distributor">Dealer / Distributor</option>
+            <option value="Builder / Interior Project">Builder / Interior Project</option>
+          </select>
+        </div>
+        <div>
+          <label for="details">Message</label>
+          <textarea id="details" name="details" rows="4" required></textarea>
+        </div>
+        <button type="submit" class="btn">Submit Inquiry</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="page-container">
+      <p>&copy; 2026 Your Brand Name. All rights reserved. | India</p>
+    </div>
+  </footer>
+
+  <script>
+    const pages = ["home", "products", "about", "contact"];
+
+    function openPage(pageName, updateHash) {
+      const target = pages.includes(pageName) ? pageName : "home";
+
+      document.querySelectorAll(".page-view").forEach((section) => {
+        section.classList.toggle("active", section.id === "view-" + target);
+      });
+
+      document.querySelectorAll(".nav-link").forEach((link) => {
+        link.classList.toggle("active", link.dataset.page === target);
+      });
+
+      if (updateHash && window.location.hash !== "#" + target) {
+        history.pushState({ page: target }, "", "#" + target);
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.addEventListener("click", (event) => {
+      const trigger = event.target.closest("[data-page]");
+      if (!trigger) return;
+      event.preventDefault();
+      openPage(trigger.dataset.page, true);
+    });
+
+    window.addEventListener("popstate", () => {
+      const current = window.location.hash.replace("#", "");
+      openPage(current || "home", false);
+    });
+
+    const initial = window.location.hash.replace("#", "");
+    if (initial) {
+      openPage(initial, false);
+    }
+  </script>
+</body>
+</html>
