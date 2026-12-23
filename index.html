@@ -1,0 +1,1709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aurixon Automation | Smart Home Solutions &amp; Niagara BAS Remote Support</title>
+  <!-- Browser Tab Favicon (Place your logo mark at ./assets/logo.png) -->
+  <link rel="icon" type="image/png" href="./assets/logo.png" />
+
+  <!-- =========================================================================
+       100% OFFLINE-READY STYLESHEET
+       - Zero external CDNs, zero Google Fonts, zero external icon libraries.
+       - Palette: Obsidian Navy (#010619), Warm Gold (#d4af37), Cyan (#22d3ee).
+  ========================================================================== -->
+  <style>
+    :root {
+      --bg-obsidian: #010619;
+      --bg-midnight: #060f2a;
+      --bg-slatearch: #0b1636;
+      --bg-carddark: #101f47;
+      --accent-gold: #d4af37;
+      --accent-gold-light: #f3c677;
+      --accent-cyan: #22d3ee;
+      --accent-emerald: #34d399;
+      --accent-indigo: #818cf8;
+      --text-ivory: #f8f9fa;
+      --text-slate-200: #e2e8f0;
+      --text-slate-300: #cbd5e1;
+      --text-slate-400: #94a3b8;
+      --text-slate-500: #64748b;
+      --border-subtle: rgba(255, 255, 255, 0.1);
+      --border-gold: rgba(212, 175, 55, 0.28);
+      --border-cyan: rgba(34, 211, 238, 0.28);
+      --border-emerald: rgba(52, 211, 153, 0.32);
+      --radius-sm: 0.5rem;
+      --radius-md: 0.75rem;
+      --radius-lg: 1rem;
+      --radius-xl: 1.5rem;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-obsidian);
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: var(--text-ivory);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Rule 3: Full-bleed images with ZERO borders, outlines, shadows, padding, or radius */
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 0;
+      outline: none;
+      box-shadow: none;
+      border-radius: 0;
+      padding: 0;
+      margin: 0;
+    }
+
+    .icon {
+      width: 1.2rem;
+      height: 1.2rem;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.85;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+    .icon-sm { width: 1rem; height: 1rem; }
+    .icon-lg { width: 1.5rem; height: 1.5rem; }
+    .icon-xl { width: 2rem; height: 2rem; }
+
+    /* Ambient Background Glows */
+    .ambient-glow {
+      position: fixed;
+      pointer-events: none;
+      border-radius: 9999px;
+      filter: blur(120px);
+      z-index: 0;
+    }
+    .ambient-glow-gold {
+      top: -8rem;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 56rem;
+      height: 22rem;
+      background: rgba(212, 175, 55, 0.08);
+    }
+    .ambient-glow-cyan {
+      bottom: -8rem;
+      right: -8rem;
+      width: 34rem;
+      height: 34rem;
+      background: rgba(0, 153, 204, 0.09);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 80rem;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 1.25rem;
+      padding-right: 1.25rem;
+      position: relative;
+      z-index: 10;
+    }
+    @media (min-width: 640px) {
+      .container {
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+      }
+    }
+
+    /* =========================================================================
+       HEADER & DUAL BRAND IMAGES (Rule 2)
+    ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(1, 6, 25, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.75rem 0;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0;
+      margin: 0;
+      border: none;
+      outline: none;
+      box-shadow: none;
+      flex-shrink: 0;
+    }
+    .brand-slot {
+      display: inline-flex;
+      align-items: center;
+      padding: 0;
+      margin: 0;
+      border: none;
+      outline: none;
+      box-shadow: none;
+      background: transparent;
+    }
+    .brand-logo-img {
+      height: 2.35rem;
+      width: auto;
+      object-fit: contain;
+    }
+    .brand-name-img {
+      height: 1.8rem;
+      width: auto;
+      object-fit: contain;
+    }
+    .brand-fallback {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--accent-gold-light);
+    }
+    .brand-fallback .hint {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 400;
+      color: var(--accent-cyan);
+      letter-spacing: 0;
+    }
+
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 0.25rem;
+    }
+    @media (min-width: 1024px) {
+      .desktop-nav { display: flex; }
+    }
+    .nav-link {
+      padding: 0.45rem 0.7rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-slate-300);
+      transition: color 0.2s ease, background 0.2s ease;
+      white-space: nowrap;
+    }
+    .nav-link:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .nav-link.nav-cyan { color: var(--accent-cyan); }
+    .nav-link.nav-link-active {
+      color: var(--accent-gold-light);
+      background: rgba(212, 175, 55, 0.14);
+      font-weight: 600;
+    }
+
+    .header-cta { display: none; }
+    @media (min-width: 1024px) {
+      .header-cta { display: inline-flex; }
+    }
+
+    .mobile-menu-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.5rem;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-slate-200);
+      cursor: pointer;
+    }
+    @media (min-width: 1024px) {
+      .mobile-menu-btn { display: none; }
+    }
+
+    .mobile-drawer {
+      display: none;
+      padding: 0.75rem 1.25rem 1.25rem;
+      background: var(--bg-midnight);
+      border-top: 1px solid var(--border-subtle);
+    }
+    .mobile-drawer.open { display: block; }
+    .mobile-nav-link {
+      display: block;
+      padding: 0.65rem 0.75rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      color: var(--text-slate-200);
+    }
+    .mobile-nav-link:hover,
+    .mobile-nav-link.active {
+      background: rgba(212, 175, 55, 0.14);
+      color: var(--accent-gold-light);
+    }
+    .mobile-nav-link.cyan { color: var(--accent-cyan); }
+
+    /* Local file:// Notice Banner (Rule 6) */
+    .local-notice {
+      display: none;
+      background: rgba(11, 22, 54, 0.96);
+      border-bottom: 1px solid var(--border-gold);
+      padding: 0.65rem 0;
+      font-size: 0.78rem;
+      color: var(--text-slate-200);
+    }
+    .local-notice.visible { display: block; }
+    .local-notice-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .local-notice code {
+      font-family: var(--font-mono);
+      color: var(--accent-gold-light);
+      background: rgba(1, 6, 25, 0.8);
+      padding: 0.1rem 0.35rem;
+      border-radius: 0.25rem;
+    }
+
+    /* =========================================================================
+       TYPOGRAPHY & BUTTONS
+    ========================================================================== */
+    .gold-text-gradient {
+      background: linear-gradient(135deg, #fde8b0 0%, #d4af37 55%, #b6891f 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .cyan-text-gradient {
+      background: linear-gradient(135deg, #a5f3fc 0%, #22d3ee 55%, #0099cc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .section-eyebrow {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent-gold-light);
+    }
+    .section-eyebrow.cyan { color: var(--accent-cyan); }
+    .section-eyebrow.emerald { color: var(--accent-emerald); }
+
+    .h1-hero {
+      font-size: clamp(2rem, 4.2vw, 3.35rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+    .h1-page {
+      font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.16;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+    .h2-section {
+      font-size: clamp(1.4rem, 2.4vw, 1.95rem);
+      font-weight: 700;
+      line-height: 1.25;
+      color: #ffffff;
+    }
+    .h3-card {
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: #ffffff;
+    }
+    .lead-text {
+      font-size: 1.02rem;
+      color: var(--text-slate-300);
+      line-height: 1.7;
+    }
+    .body-sm {
+      font-size: 0.9rem;
+      color: var(--text-slate-300);
+      line-height: 1.65;
+    }
+    .body-xs {
+      font-size: 0.8rem;
+      color: var(--text-slate-400);
+      line-height: 1.55;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 9999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: rgba(16, 31, 71, 0.85);
+      border: 1px solid var(--border-gold);
+      color: var(--accent-gold-light);
+    }
+    .pulse-dot {
+      width: 0.45rem;
+      height: 0.45rem;
+      border-radius: 9999px;
+      background: var(--accent-cyan);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.78rem 1.4rem;
+      border-radius: var(--radius-md);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-sm { padding: 0.52rem 1rem; font-size: 0.8rem; }
+    .btn-block { width: 100%; }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--accent-gold-light), var(--accent-gold));
+      color: var(--bg-obsidian);
+    }
+    .btn-gold:hover { filter: brightness(1.06); }
+    .btn-outline-cyan {
+      background: rgba(11, 22, 54, 0.75);
+      border-color: var(--border-cyan);
+      color: var(--accent-cyan);
+    }
+    .btn-outline-cyan:hover { background: rgba(34, 211, 238, 0.14); }
+    .btn-outline-gold {
+      background: rgba(11, 22, 54, 0.75);
+      border-color: var(--border-gold);
+      color: var(--accent-gold-light);
+    }
+    .btn-cyan {
+      background: var(--accent-cyan);
+      color: var(--bg-obsidian);
+    }
+
+    /* =========================================================================
+       CARDS, LAYOUT & FULL-BLEED MEDIA CONTAINERS
+    ========================================================================== */
+    .glass-card {
+      background: linear-gradient(160deg, rgba(16, 31, 71, 0.72), rgba(6, 15, 42, 0.9));
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 1.5rem;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+    .glass-card-lg { padding: 2rem; }
+    .glass-card-cyan {
+      background: linear-gradient(160deg, rgba(16, 31, 71, 0.72), rgba(6, 15, 42, 0.9));
+      border: 1px solid var(--border-cyan);
+      border-radius: var(--radius-xl);
+      padding: 1.5rem;
+    }
+    .glass-card-emerald {
+      border-color: var(--border-emerald);
+      background: linear-gradient(135deg, rgba(16, 31, 71, 0.85), rgba(6, 15, 42, 0.95));
+    }
+    .hover-gold:hover { border-color: rgba(212, 175, 55, 0.55); transform: translateY(-2px); }
+    .hover-cyan:hover { border-color: rgba(34, 211, 238, 0.55); transform: translateY(-2px); }
+    .hover-emerald:hover { border-color: rgba(52, 211, 153, 0.55); transform: translateY(-2px); }
+
+    .icon-box {
+      width: 2.75rem;
+      height: 2.75rem;
+      border-radius: var(--radius-md);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.9rem;
+    }
+    .icon-box-gold { background: rgba(212, 175, 55, 0.14); color: var(--accent-gold-light); }
+    .icon-box-cyan { background: rgba(34, 211, 238, 0.14); color: var(--accent-cyan); }
+    .icon-box-emerald { background: rgba(52, 211, 153, 0.14); color: var(--accent-emerald); }
+    .icon-box-indigo { background: rgba(129, 140, 248, 0.14); color: var(--accent-indigo); }
+
+    /* Zero-border, zero-padding, zero-letterboxing media container */
+    .media-box {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      padding: 0;
+      margin: 0;
+      border: 0;
+      outline: none;
+      box-shadow: none;
+      border-radius: 0;
+      background: #010619;
+    }
+    .media-box-banner {
+      width: 100%;
+      background: #010619;
+    }
+    .media-box img {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+    .media-box-banner img {
+      object-fit: contain;
+      max-height: 30rem;
+    }
+    /* Top Hero Banner Strip directly under the header with smooth scroll fade/reveal */
+    .top-banner-strip {
+      position: relative;
+      z-index: 9;
+      width: 100%;
+      background: #010619;
+      border-bottom: 1px solid var(--border-subtle);
+      overflow: hidden;
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .top-banner-strip .media-box-banner {
+      aspect-ratio: auto;
+      max-height: 28rem;
+    }
+    .top-banner-strip .media-box-banner img {
+      width: 100%;
+      height: auto;
+      max-height: 28rem;
+      object-fit: contain;
+      display: block;
+    }
+    .top-banner-strip.is-hidden-route {
+      display: none;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .top-banner-strip {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+        will-change: auto;
+      }
+    }
+    .media-box.is-broken {
+      min-height: 15rem;
+      background: linear-gradient(135deg, var(--bg-slatearch), var(--bg-obsidian), var(--bg-carddark));
+    }
+    .media-box.is-broken img { display: none; }
+    .media-placeholder {
+      position: relative;
+      z-index: 1;
+      min-height: 15rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1.5rem;
+      gap: 0.45rem;
+    }
+    .media-box:not(.is-broken) .media-placeholder {
+      display: none;
+    }
+    .media-box-banner { aspect-ratio: 16 / 9; }
+    .media-box img {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .media-box.is-broken img { display: none; }
+    .media-placeholder {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1.5rem;
+      gap: 0.45rem;
+    }
+    .mono-chip {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--accent-cyan);
+      background: rgba(1, 6, 25, 0.85);
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .grid { display: grid; gap: 1.5rem; }
+    .grid-2 { grid-template-columns: 1fr; }
+    .grid-3 { grid-template-columns: 1fr; }
+    .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    .grid-12 { grid-template-columns: 1fr; }
+
+    @media (min-width: 640px) {
+      .grid-sm-2 { grid-template-columns: repeat(2, 1fr); }
+      .grid-sm-3 { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (min-width: 768px) {
+      .grid-md-2 { grid-template-columns: repeat(2, 1fr); }
+      .grid-md-3 { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (min-width: 1024px) {
+      .grid-lg-3 { grid-template-columns: repeat(3, 1fr); }
+      .grid-12 { grid-template-columns: repeat(12, 1fr); align-items: center; }
+      .col-span-4 { grid-column: span 4 / span 4; }
+      .col-span-5 { grid-column: span 5 / span 5; }
+      .col-span-6 { grid-column: span 6 / span 6; }
+      .col-span-7 { grid-column: span 7 / span 7; }
+      .col-span-8 { grid-column: span 8 / span 8; }
+    }
+
+    .flex-row-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+    .flex-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; }
+    .stack-sm > * + * { margin-top: 0.75rem; }
+    .stack-md > * + * { margin-top: 1.25rem; }
+    .stack-lg > * + * { margin-top: 2rem; }
+    .stack-xl > * + * { margin-top: 3.25rem; }
+
+    /* =========================================================================
+       MULTI-PAGE ROUTING (Rule 1)
+    ========================================================================== */
+    main { flex-grow: 1; position: relative; z-index: 10; }
+    .page-view {
+      display: none;
+      padding: 2.5rem 0 4.25rem;
+    }
+    @media (min-width: 1024px) {
+      .page-view { padding: 3.75rem 0 5rem; }
+    }
+    .page-view.is-active {
+      display: block;
+      animation: fadeInPage 0.28s ease-out;
+    }
+    @keyframes fadeInPage {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =========================================================================
+       SMART TOUCH PANEL SIMULATOR
+    ========================================================================== */
+    .touch-bezel {
+      width: 100%;
+      max-width: 24rem;
+      margin: 0 auto;
+      border-radius: 1.65rem;
+      padding: 1.25rem;
+      background: linear-gradient(155deg, rgba(16, 26, 52, 0.98), rgba(4, 10, 26, 0.99));
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .touch-screen-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--text-slate-400);
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .touch-climate-box {
+      margin: 1rem 0;
+      padding: 1rem;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, var(--bg-slatearch), var(--bg-obsidian));
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .touch-temp-big {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.1;
+    }
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.65rem;
+    }
+    .mode-btn {
+      padding: 0.82rem;
+      border-radius: var(--radius-md);
+      background: rgba(11, 22, 54, 0.88);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: #ffffff;
+      cursor: pointer;
+      text-align: left;
+    }
+    .mode-btn.active {
+      background: rgba(212, 175, 55, 0.2);
+      border-color: var(--accent-gold);
+      color: var(--accent-gold-light);
+      font-weight: 600;
+    }
+    .mode-btn-wide {
+      grid-column: span 2 / span 2;
+      justify-content: space-between;
+    }
+
+    .scene-state-card {
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+    }
+    .scene-morning   { background: linear-gradient(135deg, #103057, var(--bg-slatearch), var(--bg-obsidian)); }
+    .scene-entertain { background: linear-gradient(135deg, #2b2316, var(--bg-slatearch), var(--bg-obsidian)); }
+    .scene-cinema    { background: linear-gradient(135deg, #17193b, var(--bg-slatearch), var(--bg-obsidian)); }
+    .scene-goodnight { background: linear-gradient(135deg, #060e24, var(--bg-slatearch), var(--bg-obsidian)); }
+    .scene-away      { background: linear-gradient(135deg, #0b2924, var(--bg-slatearch), var(--bg-obsidian)); }
+
+    .readout-tile {
+      padding: 0.85rem;
+      border-radius: var(--radius-md);
+      background: rgba(1, 6, 25, 0.84);
+      border: 1px solid var(--border-subtle);
+    }
+    .readout-label { font-size: 0.7rem; color: var(--text-slate-400); display: block; }
+    .readout-val { font-weight: 700; font-size: 0.92rem; margin-top: 0.2rem; display: block; }
+
+    .hardware-strip {
+      display: flex;
+      flex-direction: column;
+      background: rgba(1, 6, 25, 0.82);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    @media (min-width: 640px) {
+      .hardware-strip { flex-direction: row; align-items: stretch; }
+    }
+    .hardware-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      flex-shrink: 0;
+    }
+    @media (min-width: 640px) {
+      .hardware-thumb { width: 12rem; aspect-ratio: auto; min-height: 7.5rem; }
+    }
+
+    /* =========================================================================
+       ENERGY SAVINGS & FORMS
+    ========================================================================== */
+    .range-slider { width: 100%; accent-color: var(--accent-gold); cursor: pointer; height: 6px; }
+    .toggle-tile {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.85rem;
+      border-radius: var(--radius-md);
+      background: rgba(1, 6, 25, 0.84);
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      font-size: 0.8rem;
+      color: var(--text-slate-200);
+      font-weight: 500;
+    }
+    .toggle-tile input { width: 1rem; height: 1rem; accent-color: var(--accent-emerald); cursor: pointer; }
+    .savings-result-box {
+      background: rgba(1, 6, 25, 0.92);
+      border: 1px solid var(--border-emerald);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      text-align: center;
+    }
+    .savings-big-num { font-size: 3rem; font-weight: 800; color: var(--accent-emerald); line-height: 1.1; }
+
+    .form-label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--text-slate-300); margin-bottom: 0.4rem; }
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-obsidian);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      font-size: 0.88rem;
+      outline: none;
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--accent-gold); }
+    .hidden { display: none !important; }
+
+    /* =========================================================================
+       FOOTER & UTILITIES
+    ========================================================================== */
+    .site-footer {
+      position: relative;
+      z-index: 10;
+      border-top: 1px solid var(--border-subtle);
+      background: rgba(6, 15, 42, 0.88);
+      padding: 2.25rem 0;
+    }
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      text-align: center;
+    }
+    @media (min-width: 768px) {
+      .footer-inner { flex-direction: row; text-align: left; }
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.2rem;
+      font-size: 0.82rem;
+      color: var(--text-slate-300);
+    }
+    .footer-links a:hover { color: var(--accent-gold-light); }
+    .footer-links a.cyan:hover { color: var(--accent-cyan); }
+
+    .text-white { color: #ffffff; }
+    .text-gold { color: var(--accent-gold-light); }
+    .text-cyan { color: var(--accent-cyan); }
+    .text-emerald { color: var(--accent-emerald); }
+    .text-indigo { color: var(--accent-indigo); }
+    .text-amber { color: #fcd34d; }
+    .text-muted { color: var(--text-slate-400); }
+    .divider-top { border-top: 1px solid var(--border-subtle); padding-top: 2.25rem; }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================================
+       EXACT ./assets/ FILE CHECKLIST:
+       - ./assets/logo.png                 (Logo mark + browser favicon)
+       - ./assets/brand-name.png           (Brand wordmark in header)
+       - ./assets/cover-banner.png         (Home hero banner)
+       - ./assets/hero-living-room.png     (About showcase)
+       - ./assets/bedroom-smart-switch.png (Smart Home Solutions showcase)
+       - ./assets/touch-switch-closeup.jpg (Simulator hardware close-up)
+  ========================================================================== -->
+
+  <div class="ambient-glow ambient-glow-gold"></div>
+  <div class="ambient-glow ambient-glow-cyan"></div>
+
+  <!-- Brief local file:// notice (shown only if opened via file:// and images are missing) -->
+  <div id="localFileNotice" class="local-notice" role="status">
+    <div class="container local-notice-inner">
+      <span>
+        Local preview (<code>file://</code>): Missing assets detected in <code>./assets/</code>. Add
+        <code>logo.png</code>, <code>brand-name.png</code>, <code>cover-banner.png</code>,
+        <code>hero-living-room.png</code>, <code>bedroom-smart-switch.png</code>, and
+        <code>touch-switch-closeup.jpg</code> to replace fallbacks.
+      </span>
+      <button type="button" id="dismissNoticeBtn" class="btn btn-outline-gold btn-sm">Dismiss</button>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       HEADER: TWO CUSTOM IMAGES SIDE BY SIDE
+  ========================================================================== -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+
+        <a href="#home" data-route="home" class="brand-link" aria-label="Aurixon Automation Home">
+          <span class="brand-slot" id="logoSlot">
+            <img
+              src="./assets/images/logo-1.png"
+              alt="Aurixon Automation Logo"
+              class="brand-logo-img"
+              onload="handleBrandLoad(this, 'logoFallback')"
+              onerror="handleBrandError(this, 'logoFallback')"
+            />
+            <span id="logoFallback" class="brand-fallback" style="display:none;">
+              <svg class="icon" viewBox="0 0 24 24">
+                <path d="M12 2L3 9v12h18V9l-9-7z"></path>
+                <path d="M9 21v-7h6v7"></path>
+              </svg>
+              <span class="hint">logo.png</span>
+            </span>
+          </span>
+
+          <span class="brand-slot" id="brandNameSlot">
+            <img
+              src="./assets/images/brand-name.png"
+              alt="Aurixon Automation"
+              class="brand-name-img"
+              onload="handleBrandLoad(this, 'brandNameFallback')"
+              onerror="handleBrandError(this, 'brandNameFallback')"
+            />
+            <span id="brandNameFallback" class="brand-fallback" style="display:none;">
+              <span>AURIXON</span>
+              <span class="hint">brand-name.png</span>
+            </span>
+          </span>
+        </a>
+
+        <nav class="desktop-nav" id="desktopNav" aria-label="Primary Navigation">
+          <a href="#home" data-route="home" class="nav-link nav-link-active">Home</a>
+          <a href="#about" data-route="about" class="nav-link">About</a>
+          <a href="#solutions" data-route="solutions" class="nav-link">Smart Home Solutions</a>
+          <a href="#simulator" data-route="simulator" class="nav-link">Simulator</a>
+          <a href="#savings" data-route="savings" class="nav-link">Energy Savings</a>
+          <a href="#niagara" data-route="niagara" class="nav-link nav-cyan">Niagara BAS Support</a>
+          <a href="#contact" data-route="contact" class="nav-link">Contact</a>
+        </nav>
+
+        <a href="#contact" data-route="contact" class="btn btn-gold btn-sm header-cta">
+          Book Consultation
+        </a>
+
+        <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false">
+          <svg class="icon icon-lg" viewBox="0 0 24 24">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      <div id="mobileMenuDrawer" class="mobile-drawer">
+        <a href="#home" data-route="home" class="mobile-nav-link active">Home</a>
+        <a href="#about" data-route="about" class="mobile-nav-link">About</a>
+        <a href="#solutions" data-route="solutions" class="mobile-nav-link">Smart Home Solutions</a>
+        <a href="#simulator" data-route="simulator" class="mobile-nav-link">Interactive Simulator</a>
+        <a href="#savings" data-route="savings" class="mobile-nav-link">Energy Savings</a>
+        <a href="#niagara" data-route="niagara" class="mobile-nav-link cyan">Niagara BAS Remote Support</a>
+        <a href="#contact" data-route="contact" class="mobile-nav-link">Contact</a>
+        <a href="#contact" data-route="contact" class="btn btn-gold btn-block" style="margin-top:0.75rem;">
+          Book Consultation
+        </a>
+      </div>
+  </header>
+
+  <!-- Full-width uncropped top banner strip right below the header -->
+  <div id="topBannerStrip" class="top-banner-strip" aria-label="Aurixon Automation Banner">
+    <div class="media-box media-box-banner" id="box-cover-banner">
+      <img
+        src="./assets/images/banner-ani.gif"
+        alt="Aurixon Automation Smart Home Banner"
+        onload="handleMediaLoad('box-cover-banner')"
+        onerror="handleMediaError('box-cover-banner')"
+      />
+      <div class="media-placeholder">
+        <svg class="icon icon-xl text-gold" viewBox="0 0 24 24">
+          <path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"></path>
+        </svg>
+        <span class="h3-card">Cover Banner</span>
+        <code class="mono-chip">./assets/cover-banner.png</code>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MAIN MULTI-PAGE ROUTER VIEWPORT
+  ========================================================================== -->
+  <main>
+
+    <!-- PAGE 1: HOME (#home) -->
+    <section id="page-home" class="page-view is-active">
+      <div class="container stack-xl">
+        <div class="stack-lg">
+          <div class="stack-md" style="max-width:56rem;">
+            <div class="badge-pill">
+              <span class="pulse-dot"></span>
+              Innovate. Automate. Elevate.
+            </div>
+            <h1 class="h1-hero">
+              Reimagining Modern Living: <span class="gold-text-gradient">Architectural Lighting</span> and Seamless <span class="cyan-text-gradient">Smart Home Automation</span>
+            </h1>
+            <p class="lead-text">
+              True smart living begins when technology fades into the background and the atmosphere of a home takes center stage. At <strong class="text-white">Aurixon Automation</strong>, we combine human-centric architectural lighting with unified smart home control.
+            </p>
+            <div class="flex-row-wrap" style="padding-top:0.25rem;">
+              <a href="#solutions" data-route="solutions" class="btn btn-gold">
+                Explore Smart Home Solutions
+                <svg class="icon icon-sm" viewBox="0 0 24 24">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+              <a href="#niagara" data-route="niagara" class="btn btn-outline-cyan">
+                Niagara BAS Support
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="stack-md">
+          <div class="flex-between">
+            <h2 class="h2-section">Explore Aurixon Automation</h2>
+            <span class="body-xs" style="text-transform:uppercase;letter-spacing:0.16em;">Dedicated Pages</span>
+          </div>
+          <div class="grid grid-sm-2 grid-lg-3">
+            <a href="#solutions" data-route="solutions" class="glass-card hover-gold">
+              <div class="icon-box icon-box-gold">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="4"></circle>
+                  <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"></path>
+                </svg>
+              </div>
+              <h3 class="h3-card">Smart Home Solutions</h3>
+              <p class="body-xs" style="margin-top:0.35rem;">Circadian &amp; tunable white scenes, layered control, minimalist wall aesthetics, and unified ecosystems.</p>
+            </a>
+            <a href="#simulator" data-route="simulator" class="glass-card hover-cyan">
+              <div class="icon-box icon-box-cyan">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+                  <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                </svg>
+              </div>
+              <h3 class="h3-card">Smart Touch Panel Simulator</h3>
+              <p class="body-xs" style="margin-top:0.35rem;">Test Morning, Entertain, Cinema, Goodnight, and Away scenes interactively.</p>
+            </a>
+            <a href="#savings" data-route="savings" class="glass-card hover-emerald">
+              <div class="icon-box icon-box-emerald">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"></path>
+                </svg>
+              </div>
+              <h3 class="h3-card">Energy Savings</h3>
+              <p class="body-xs" style="margin-top:0.35rem;">Occupancy-driven climate, solar heat gain, standby elimination, and savings calculator.</p>
+            </a>
+            <a href="#niagara" data-route="niagara" class="glass-card-cyan hover-cyan">
+              <div class="icon-box icon-box-cyan">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                  <rect x="9" y="9" width="6" height="6"></rect>
+                </svg>
+              </div>
+              <h3 class="h3-card">Niagara BAS Remote Support</h3>
+              <p class="body-xs" style="margin-top:0.35rem;">BACnet, Modbus, LonWorks commissioning, PID tuning, BQL logic, and chiller/AHU optimization.</p>
+            </a>
+            <a href="#about" data-route="about" class="glass-card hover-gold">
+              <div class="icon-box icon-box-gold">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="10"></circle>
+                </svg>
+              </div>
+              <h3 class="h3-card">About Aurixon</h3>
+              <p class="body-xs" style="margin-top:0.35rem;">Engineering standards and calm, clutter-free residential automation.</p>
+            </a>
+            <a href="#contact" data-route="contact" class="glass-card hover-gold">
+              <div class="icon-box icon-box-indigo">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                  <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+              </div>
+              <h3 class="h3-card">Contact &amp; Consultation</h3>
+              <p class="body-xs" style="margin-top:0.35rem;">Request a custom smart home design or Niagara BAS remote support.</p>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: ABOUT (#about) -->
+    <section id="page-about" class="page-view">
+      <div class="container stack-xl">
+        <div style="max-width:48rem;">
+          <span class="section-eyebrow">About Aurixon Automation</span>
+          <h1 class="h1-page">
+            Reimagining Modern Living: <span class="gold-text-gradient">Architectural Lighting</span> and Seamless Smart Home Automation
+          </h1>
+          <p class="lead-text" style="margin-top:0.9rem;">
+            Too often, residential automation is reduced to a clutter of wall switches, disconnected mobile apps, and harsh, static lighting. At <strong class="text-white">Aurixon Automation</strong>, we take a fundamentally different approach—combining human-centric architectural lighting with unified smart home control to transform how a space feels, functions, and responds to the people inside it.
+          </p>
+        </div>
+
+        <div class="grid grid-12" style="gap:2.25rem;">
+          <div class="col-span-6 stack-md">
+            <div class="glass-card">
+              <h3 class="h3-card" style="margin-bottom:0.4rem;">Centralized Engineering Discipline</h3>
+              <p class="body-sm">
+                Every residence is engineered around a dependable automation backbone rather than fragile consumer gadgets, uniting lighting, climate, shading, and security.
+              </p>
+            </div>
+            <div class="glass-card-cyan">
+              <h3 class="h3-card" style="margin-bottom:0.4rem;">Residential &amp; Commercial Continuity</h3>
+              <p class="body-sm">
+                Alongside luxury homes, our team supports commercial facilities with remote Niagara Framework engineering, diagnostics, and energy optimization.
+              </p>
+            </div>
+          </div>
+          <div class="col-span-6">
+            <div class="media-box" id="box-hero-living-room">
+              <img
+                src="./assets/images/hero-living-room.png"
+                alt="Modern living room with architectural cove lighting"
+                onload="handleMediaLoad('box-hero-living-room')"
+                onerror="handleMediaError('box-hero-living-room')"
+              />
+              <div class="media-placeholder">
+                <span class="h3-card">Living Room Showcase</span>
+                <code class="mono-chip">./assets/images/hero-living-room.png</code>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: SMART HOME SOLUTIONS (#solutions) -->
+    <section id="page-solutions" class="page-view">
+      <div class="container stack-xl">
+        <div style="max-width:48rem;">
+          <span class="section-eyebrow">Smart Home Solutions</span>
+          <h1 class="h1-page">Light as an Architectural Material</h1>
+          <p class="lead-text" style="margin-top:0.85rem;">
+            Lighting does more than illuminate a room; it shapes mood, highlights architectural textures, and supports natural circadian rhythms. Rather than treating lighting as an afterthought, our smart home solutions integrate precision lighting control into the core design of the residence:
+          </p>
+        </div>
+
+        <div class="grid grid-12" style="gap:2.25rem;">
+          <div class="col-span-6 stack-md">
+            <div class="glass-card">
+              <h3 class="h3-card">Circadian &amp; Tunable White Scenes</h3>
+              <p class="body-sm" style="margin-top:0.35rem;">
+                Lighting automatically shifts in color temperature and intensity throughout the day—crisp and energizing in the morning, warm and relaxing in the evening.
+              </p>
+            </div>
+            <div class="glass-card">
+              <h3 class="h3-card">Layered Architectural Control</h3>
+              <p class="body-sm" style="margin-top:0.35rem;">
+                Recessed luminaires, cove lighting, accent strips, and motorized shades work together seamlessly to eliminate glare and create depth in every room.
+              </p>
+            </div>
+            <div class="glass-card">
+              <h3 class="h3-card">Minimalist Wall Aesthetics</h3>
+              <p class="body-sm" style="margin-top:0.35rem;">
+                Cluttered multi-gang switch banks are replaced by sleek smart touch panels that trigger curated scenes with a single, effortless touch.
+              </p>
+            </div>
+          </div>
+          <div class="col-span-6">
+            <div class="media-box" id="box-bedroom-smart-switch">
+              <img
+                src="./assets/images/bedroom-smart-switch.png"
+                alt="Architectural bedroom with warm cove lighting and smart touch panel"
+                onload="handleMediaLoad('box-bedroom-smart-switch')"
+                onerror="handleMediaError('box-bedroom-smart-switch')"
+              />
+              <div class="media-placeholder">
+                <span class="h3-card">Bedroom Lighting &amp; Switch</span>
+                <code class="mono-chip">./assets/images/bedroom-smart-switch.png</code>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="divider-top stack-lg">
+          <div style="max-width:48rem;">
+            <h2 class="h2-section">One Unified Ecosystem, Zero Friction</h2>
+            <p class="body-sm" style="margin-top:0.45rem;">
+              A luxury residence demands reliability that consumer-grade gadgets simply cannot deliver. By engineering your home around a centralized automation backbone, Aurixon Automation unifies every subsystem into a single, intuitive experience:
+            </p>
+          </div>
+          <div class="grid grid-md-3">
+            <div class="glass-card">
+              <h3 class="h3-card" style="margin-bottom:0.45rem;">Synchronized Climate &amp; Shading</h3>
+              <p class="body-sm">
+                Automated blinds and multi-zone HVAC respond dynamically to sunlight and occupancy, preserving indoor comfort while optimizing system performance.
+              </p>
+            </div>
+            <div class="glass-card">
+              <h3 class="h3-card" style="margin-bottom:0.45rem;">Discreet Security &amp; Access</h3>
+              <p class="body-sm">
+                Smart entry locks, video intercoms, perimeter sensors, and surveillance integrate directly into your home’s ecosystem—automatically illuminating pathways when you arrive or securing the property when you leave.
+              </p>
+            </div>
+            <div class="glass-card">
+              <h3 class="h3-card" style="margin-bottom:0.45rem;">Custom Lifestyle Modes</h3>
+              <p class="body-sm">
+                Tailored scenes such as <em>Morning</em>, <em>Entertain</em>, <em>Cinema</em>, and <em>Goodnight</em> coordinate lighting, climate, shading, and audio-visual systems simultaneously without manual adjustments.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 4: INTERACTIVE SIMULATOR (#simulator) -->
+    <section id="page-simulator" class="page-view">
+      <div class="container stack-lg">
+        <div style="max-width:48rem;">
+          <span class="section-eyebrow cyan">Interactive Wall Control</span>
+          <h1 class="h1-page">Smart Touch Panel Simulator</h1>
+          <p class="lead-text" style="margin-top:0.5rem;">
+            Switch between <strong>Morning</strong>, <strong>Entertain</strong>, <strong>Cinema</strong>, <strong>Goodnight</strong>, and <strong>Away</strong> scenes to preview lighting, shading, climate, and circuit states.
+          </p>
+        </div>
+
+        <div class="glass-card glass-card-lg">
+          <div class="grid grid-12" style="gap:2.25rem;">
+            <div class="col-span-5">
+              <div class="touch-bezel">
+                <div class="touch-screen-header">
+                  <span style="color:var(--text-slate-200);font-weight:600;">Living Room Panel</span>
+                  <span id="simClockDisplay" style="font-family:var(--font-mono);color:var(--accent-cyan);">08:00 PM</span>
+                </div>
+                <div class="touch-climate-box">
+                  <div>
+                    <span class="readout-label">SETPOINT</span>
+                    <div id="simHvacBig" class="touch-temp-big">21°C</div>
+                  </div>
+                  <div style="text-align:right;">
+                    <span id="simKelvinChip" class="badge-pill" style="padding:0.25rem 0.6rem;font-size:0.7rem;">2800K Warm</span>
+                    <p id="simActiveSceneLabel" class="body-xs" style="margin-top:0.35rem;">Entertain Mode</p>
+                  </div>
+                </div>
+                <div class="mode-grid" id="lifestyleSceneButtons">
+                  <button type="button" data-mode="morning" class="mode-btn">
+                    <span class="text-amber">&#9728;</span><span>Morning</span>
+                  </button>
+                  <button type="button" data-mode="entertain" class="mode-btn active">
+                    <span class="text-gold">&#10024;</span><span>Entertain</span>
+                  </button>
+                  <button type="button" data-mode="cinema" class="mode-btn">
+                    <span class="text-indigo">&#9654;</span><span>Cinema</span>
+                  </button>
+                  <button type="button" data-mode="goodnight" class="mode-btn">
+                    <span class="text-cyan">&#9790;</span><span>Goodnight</span>
+                  </button>
+                  <button type="button" data-mode="away" class="mode-btn mode-btn-wide">
+                    <span><strong class="text-emerald">&#10003;</strong> Away &bull; Eco &amp; Security</span>
+                    <span style="font-size:0.72rem;color:var(--accent-emerald);">Standby Cut</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-span-7 stack-md">
+              <div id="simRoomStateCard" class="scene-state-card scene-entertain">
+                <div class="flex-between" style="margin-bottom:0.75rem;">
+                  <h2 id="simStateHeading" class="h2-section" style="font-size:1.4rem;">Entertain Scene Active</h2>
+                  <span id="simCircuitStatus" class="badge-pill" style="border-color:var(--border-emerald);color:var(--accent-emerald);">
+                    Architectural &amp; Accent Circuits On
+                  </span>
+                </div>
+                <p id="simStateSummary" class="body-sm" style="margin-bottom:1.15rem;">
+                  Cove lighting and wall accent strips warm to 2800K at 80% output, sheer motorized shades lower for evening ambiance, multi-zone HVAC holds a crisp 21°C, and entry pathways illuminate automatically.
+                </p>
+                <div class="grid grid-4" style="gap:0.7rem;">
+                  <div class="readout-tile">
+                    <span class="readout-label">Color Temp</span>
+                    <span id="readoutTemp" class="readout-val text-gold">2800K (80%)</span>
+                  </div>
+                  <div class="readout-tile">
+                    <span class="readout-label">Shade Position</span>
+                    <span id="readoutShades" class="readout-val text-cyan">65% Closed</span>
+                  </div>
+                  <div class="readout-tile">
+                    <span class="readout-label">HVAC Setpoint</span>
+                    <span id="readoutHvac" class="readout-val text-white">21.0°C Comfort</span>
+                  </div>
+                  <div class="readout-tile">
+                    <span class="readout-label">Active Circuits</span>
+                    <span id="readoutCircuits" class="readout-val text-emerald">6 / 8 Active</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="hardware-strip">
+                <div class="media-box hardware-thumb" id="box-touch-switch-closeup">
+                  <img
+                    src="./assets/images/touch-switch-closeup.jpg"
+                    alt="Minimalist glass smart touch panel close-up"
+                    onload="handleMediaLoad('box-touch-switch-closeup')"
+                    onerror="handleMediaError('box-touch-switch-closeup')"
+                  />
+                  <div class="media-placeholder" style="padding:0.5rem;">
+                    <code class="mono-chip" style="font-size:0.65rem;">./assets/images/touch-switch-closeup.jpg</code>
+                  </div>
+                </div>
+                <div style="padding:1rem;">
+                  <p class="h3-card" style="font-size:0.95rem;">Minimalist Glass Smart Touch Panel</p>
+                  <p class="body-xs" style="margin-top:0.25rem;">
+                    Capacitive glass wall control with room climate readouts, scene triggers, and tactile companion switches.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 5: ENERGY SAVINGS (#savings) -->
+    <section id="page-savings" class="page-view">
+      <div class="container stack-lg">
+        <div style="max-width:48rem;">
+          <span class="section-eyebrow emerald">Intelligent Efficiency &amp; Lasting Savings</span>
+          <h1 class="h1-page">Luxury &amp; Sustainability in Harmony</h1>
+          <p class="lead-text" style="margin-top:0.75rem;">
+            Luxury and sustainability go hand in hand when your home manages resources intelligently in the background—cutting utility bills without sacrificing comfort:
+          </p>
+        </div>
+
+        <div class="grid grid-md-3">
+          <div class="glass-card hover-emerald">
+            <h3 class="h3-card" style="margin-bottom:0.45rem;">Occupancy-Driven Climate &amp; Lighting</h3>
+            <p class="body-sm">
+              Precision sensors ensure air conditioning and lights never run in empty rooms, automatically scaling back power in vacant zones and restoring comfort the moment you walk in.
+            </p>
+          </div>
+          <div class="glass-card hover-gold">
+            <h3 class="h3-card" style="margin-bottom:0.45rem;">Solar Heat Gain &amp; Daylight Harvesting</h3>
+            <p class="body-sm">
+              Motorized shades automatically lower during peak afternoon sun to reduce cooling loads on your HVAC system, while dimmers harvest natural daylight so artificial fixtures only use the energy actually needed.
+            </p>
+          </div>
+          <div class="glass-card hover-cyan">
+            <h3 class="h3-card" style="margin-bottom:0.45rem;">Smart Load &amp; Standby Elimination</h3>
+            <p class="body-sm">
+              Automated Away and Goodnight routines power down non-essential circuits, vampire electronics, and idle appliances—delivering measurable reductions in monthly electricity consumption and extending equipment lifespan.
+            </p>
+          </div>
+        </div>
+
+        <div class="glass-card glass-card-lg glass-card-emerald">
+          <div class="grid grid-12" style="gap:2rem;">
+            <div class="col-span-7 stack-md">
+              <div>
+                <span class="section-eyebrow emerald">Interactive Efficiency Calculator</span>
+                <h2 class="h2-section" style="margin-top:0.25rem;">Estimate Your Automated Energy Reduction</h2>
+              </div>
+              <div class="readout-tile" style="padding:1.1rem;">
+                <div class="flex-between" style="margin-bottom:0.6rem;font-size:0.88rem;">
+                  <span style="color:var(--text-slate-300);font-weight:500;">Residence Area (Sq. Ft.)</span>
+                  <span id="sqftDisplay" class="text-gold" style="font-weight:700;">3,500 sq. ft.</span>
+                </div>
+                <input id="sqftSlider" type="range" min="1500" max="10000" step="250" value="3500" class="range-slider" />
+              </div>
+              <div class="grid grid-sm-3" style="gap:0.75rem;">
+                <label class="toggle-tile">
+                  <input type="checkbox" id="chkOccupancy" checked />
+                  <span>Occupancy HVAC &amp; Light</span>
+                </label>
+                <label class="toggle-tile">
+                  <input type="checkbox" id="chkDaylight" checked />
+                  <span>Solar &amp; Daylight Harvest</span>
+                </label>
+                <label class="toggle-tile">
+                  <input type="checkbox" id="chkStandby" checked />
+                  <span>Standby Load Cutoff</span>
+                </label>
+              </div>
+            </div>
+            <div class="col-span-5">
+              <div class="savings-result-box stack-sm">
+                <span class="readout-label">PROJECTED MONTHLY OPTIMIZATION</span>
+                <p id="estSavingsPercent" class="savings-big-num">28%</p>
+                <p class="body-xs">Estimated Electricity Waste Reduction</p>
+                <div class="grid grid-sm-2" style="gap:0.75rem;border-top:1px solid var(--border-subtle);padding-top:1rem;">
+                  <div>
+                    <p id="estKwhSaved" class="h3-card">~490 kWh</p>
+                    <span class="readout-label">Saved / Month</span>
+                  </div>
+                  <div>
+                    <p class="h3-card text-gold">+25% Lifespan</p>
+                    <span class="readout-label">HVAC &amp; LED Longevity</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 6: NIAGARA BAS REMOTE SUPPORT (#niagara) -->
+    <section id="page-niagara" class="page-view">
+      <div class="container stack-lg">
+        <div style="max-width:48rem;">
+          <span class="section-eyebrow cyan">Enterprise Building Automation</span>
+          <h1 class="h1-page">Niagara BAS <span class="cyan-text-gradient">Remote Support</span> &amp; Engineering</h1>
+          <p class="lead-text" style="margin-top:0.75rem;">
+            Dedicated remote commissioning, diagnostics, and custom control logic for commercial Niagara Framework stations.
+          </p>
+        </div>
+        <div class="grid grid-md-3">
+          <div class="glass-card-cyan">
+            <h3 class="h3-card" style="margin-bottom:0.45rem;">Multi-Protocol Integration</h3>
+            <p class="body-sm">Remote commissioning, point mapping, and diagnostics across BACnet, Modbus, and LonWorks networks.</p>
+          </div>
+          <div class="glass-card-cyan">
+            <h3 class="h3-card" style="margin-bottom:0.45rem;">PID Loop Tuning &amp; BQL Logic</h3>
+            <p class="body-sm">Valve, damper, and VFD loop stabilization paired with automated BQL station audits and reporting.</p>
+          </div>
+          <div class="glass-card-cyan">
+            <h3 class="h3-card" style="margin-bottom:0.45rem;">Chiller Plant &amp; AHU Sequences</h3>
+            <p class="body-sm">Optimal start/stop, static pressure reset, economizer free cooling, and staging logic to cut kW/ton demand.</p>
+          </div>
+        </div>
+        <div>
+          <a href="#contact" data-route="contact" class="btn btn-cyan">Request Niagara Remote Support</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 7: CONTACT (#contact) -->
+    <section id="page-contact" class="page-view">
+      <div class="container">
+        <div class="grid grid-12" style="gap:2.25rem;align-items:flex-start;">
+          <div class="col-span-5 stack-md">
+            <span class="section-eyebrow">Elevate Your Residence with Aurixon Automation</span>
+            <h1 class="h1-page">Design Your Custom <span class="gold-text-gradient">Smart Living</span> Experience</h1>
+            <p class="lead-text">
+              From architectural lighting design to complete smart home integration, Aurixon Automation crafts living environments that are intuitive, cost-efficient, and effortlessly refined. Ready to transform how your home looks, feels, and saves energy? Connect with Aurixon Automation today.
+            </p>
+          </div>
+          <div class="col-span-7">
+            <div class="glass-card glass-card-lg">
+              <form id="consultationForm" class="stack-md">
+                <div class="grid grid-sm-2" style="gap:1.15rem;">
+                  <div>
+                    <label for="clientName" class="form-label">Your Name *</label>
+                    <input type="text" id="clientName" required placeholder="Full Name" class="form-input" />
+                  </div>
+                  <div>
+                    <label for="clientContact" class="form-label">Email or Phone *</label>
+                    <input type="text" id="clientContact" required placeholder="you@example.com / +91..." class="form-input" />
+                  </div>
+                </div>
+                <div class="grid grid-sm-2" style="gap:1.15rem;">
+                  <div>
+                    <label for="serviceType" class="form-label">Service Category</label>
+                    <select id="serviceType" class="form-select">
+                      <option value="Smart Home & Architectural Lighting">Smart Home &amp; Architectural Lighting</option>
+                      <option value="Niagara BAS Remote Support">Niagara BAS Remote Support</option>
+                      <option value="Architect / Designer Collaboration">Architect / Designer Collaboration</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="projectStage" class="form-label">Project Stage</label>
+                    <select id="projectStage" class="form-select">
+                      <option value="New Construction">New Construction</option>
+                      <option value="Renovation / Upgrade">Renovation / Upgrade</option>
+                      <option value="Active Commissioning / Support">Active Commissioning / Support</option>
+                    </select>
+                  </div>
+                </div>
+                <div>
+                  <label for="projectDetails" class="form-label">Project Details (Optional)</label>
+                  <textarea id="projectDetails" rows="4" placeholder="Share location, approximate area, lighting goals, or Niagara BAS requirements..." class="form-textarea"></textarea>
+                </div>
+                <button type="submit" class="btn btn-gold btn-block">Submit Consultation Request</button>
+              </form>
+
+              <div id="formConfirmation" class="hidden" style="text-align:center;padding:2rem 0;">
+                <h3 class="h2-section text-emerald">Request Received</h3>
+                <p id="confirmationMsg" class="body-sm" style="max-width:28rem;margin:0.75rem auto 1.25rem;"></p>
+                <button type="button" id="resetFormBtn" class="btn btn-outline-gold btn-sm">Send Another Message</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================================
+       FOOTER
+  ========================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <span style="font-weight:700;color:#ffffff;letter-spacing:0.14em;">AURIXON AUTOMATION</span>
+          <p class="body-xs" style="margin-top:0.2rem;">Innovate. Automate. Elevate. &bull; Smart Home Solutions &amp; Niagara BAS Remote Support</p>
+        </div>
+        <div class="footer-links">
+          <a href="#home" data-route="home">Home</a>
+          <a href="#about" data-route="about">About</a>
+          <a href="#solutions" data-route="solutions">Solutions</a>
+          <a href="#simulator" data-route="simulator">Simulator</a>
+          <a href="#savings" data-route="savings">Savings</a>
+          <a href="#niagara" data-route="niagara" class="cyan">Niagara BAS</a>
+          <a href="#contact" data-route="contact">Contact</a>
+        </div>
+        <p class="body-xs" style="color:var(--text-slate-500);">&copy; <span id="currentYear"></span> Aurixon Automation.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       100% OFFLINE JAVASCRIPT (Routing, Brand/Media Fallbacks, Simulator, Calc)
+  ========================================================================== -->
+  <script>
+    const VALID_ROUTES = ['home', 'about', 'solutions', 'simulator', 'savings', 'niagara', 'contact'];
+    let missingAssetCount = 0;
+
+    function maybeShowLocalNotice() {
+      const dismissed = sessionStorage.getItem('aurixon_notice_dismissed') === '1';
+      const notice = document.getElementById('localFileNotice');
+      if (!dismissed && window.location.protocol === 'file:' && missingAssetCount > 0 && notice) {
+        notice.classList.add('visible');
+      }
+    }
+
+    function handleBrandLoad(imgEl, fallbackId) {
+      imgEl.style.display = 'block';
+      const fb = document.getElementById(fallbackId);
+      if (fb) fb.style.display = 'none';
+    }
+
+    function handleBrandError(imgEl, fallbackId) {
+      imgEl.style.display = 'none';
+      const fb = document.getElementById(fallbackId);
+      if (fb) fb.style.display = 'inline-flex';
+      missingAssetCount += 1;
+      maybeShowLocalNotice();
+    }
+
+    function handleMediaLoad(boxId) {
+      const box = document.getElementById(boxId);
+      if (box) box.classList.remove('is-broken');
+    }
+
+    function handleMediaError(boxId) {
+      const box = document.getElementById(boxId);
+      if (box) box.classList.add('is-broken');
+      missingAssetCount += 1;
+      maybeShowLocalNotice();
+    }
+
+    function showPage(hash) {
+      const cleaned = (hash || '').replace(/^#/, '').toLowerCase();
+      const route = VALID_ROUTES.includes(cleaned) ? cleaned : 'home';
+
+      document.querySelectorAll('.page-view').forEach(section => {
+        section.classList.toggle('is-active', section.id === `page-${route}`);
+      });
+
+      document.querySelectorAll('#desktopNav .nav-link').forEach(link => {
+        link.classList.toggle('nav-link-active', link.getAttribute('data-route') === route);
+      });
+
+      document.querySelectorAll('#mobileMenuDrawer .mobile-nav-link').forEach(link => {
+        link.classList.toggle('active', link.getAttribute('data-route') === route);
+      });
+
+      const topBanner = document.getElementById('topBannerStrip');
+      if (topBanner) {
+        topBanner.classList.toggle('is-hidden-route', route !== 'home');
+      }
+
+      const drawer = document.getElementById('mobileMenuDrawer');
+      const menuBtn = document.getElementById('mobileMenuBtn');
+      if (drawer) drawer.classList.remove('open');
+      if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
+
+      window.scrollTo(0, 0);
+      syncBannerScrollFade();
+    }
+
+    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let scrollRafId = null;
+
+    function syncBannerScrollFade() {
+      scrollRafId = null;
+      const banner = document.getElementById('topBannerStrip');
+      if (!banner || banner.classList.contains('is-hidden-route')) return;
+
+      if (reducedMotionQuery.matches) {
+        banner.style.opacity = '1';
+        banner.style.transform = 'translate3d(0, 0, 0)';
+        return;
+      }
+
+      const bannerHeight = Math.max(banner.offsetHeight || 320, 1);
+      const fadeDistance = Math.min(bannerHeight * 1.15, 420);
+      const scrollY = Math.max(window.scrollY || window.pageYOffset || 0, 0);
+      const progress = Math.min(Math.max(scrollY / fadeDistance, 0), 1);
+      const easedProgress = progress * progress * (3 - 2 * progress);
+
+      const opacity = 1 - easedProgress;
+      const translateY = -28 * easedProgress;
+
+      banner.style.opacity = opacity.toFixed(3);
+      banner.style.transform = `translate3d(0, ${translateY.toFixed(1)}px, 0)`;
+    }
+
+    function scheduleBannerScrollFade() {
+      if (scrollRafId !== null) return;
+      scrollRafId = window.requestAnimationFrame(syncBannerScrollFade);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+      // Immediate routing on load + hashchange
+      showPage(window.location.hash || '#home');
+      window.addEventListener('hashchange', () => showPage(window.location.hash));
+      window.addEventListener('scroll', scheduleBannerScrollFade, { passive: true });
+      window.addEventListener('resize', scheduleBannerScrollFade, { passive: true });
+      if (reducedMotionQuery.addEventListener) {
+        reducedMotionQuery.addEventListener('change', syncBannerScrollFade);
+      }
+
+      const dismissBtn = document.getElementById('dismissNoticeBtn');
+      if (dismissBtn) {
+        dismissBtn.addEventListener('click', () => {
+          sessionStorage.setItem('aurixon_notice_dismissed', '1');
+          document.getElementById('localFileNotice').classList.remove('visible');
+        });
+      }
+
+      const menuBtn = document.getElementById('mobileMenuBtn');
+      const drawer = document.getElementById('mobileMenuDrawer');
+      if (menuBtn && drawer) {
+        menuBtn.addEventListener('click', () => {
+          const isOpen = drawer.classList.toggle('open');
+          menuBtn.setAttribute('aria-expanded', String(isOpen));
+        });
+      }
+
+      // Smart Touch Panel Simulator
+      const modes = {
+        morning: {
+          clock: '07:15 AM', hvacBig: '22°C', kelvinChip: '4500K Daylight', activeLabel: 'Morning Mode',
+          heading: 'Morning Scene Active', circuitBadge: 'Daylight Harvesting & Shades Open',
+          summary: 'Motorized shades glide open to welcome natural morning sunlight while circadian lighting shifts to an energizing 4500K.',
+          temp: '4500K (50%)', shades: '10% Open', hvac: '22.0°C Fresh', circuits: '4 / 8 Active', sceneClass: 'scene-morning'
+        },
+        entertain: {
+          clock: '08:00 PM', hvacBig: '21°C', kelvinChip: '2800K Warm', activeLabel: 'Entertain Mode',
+          heading: 'Entertain Scene Active', circuitBadge: 'Architectural & Accent Circuits On',
+          summary: 'Cove lighting and wall accent strips warm to 2800K at 80% output, sheer motorized shades lower for evening ambiance, multi-zone HVAC holds a crisp 21°C, and entry pathways illuminate automatically.',
+          temp: '2800K (80%)', shades: '65% Closed', hvac: '21.0°C Comfort', circuits: '6 / 8 Active', sceneClass: 'scene-entertain'
+        },
+        cinema: {
+          clock: '09:30 PM', hvacBig: '20°C', kelvinChip: '2200K Amber', activeLabel: 'Cinema Mode',
+          heading: 'Cinema Scene Active', circuitBadge: 'Glare-Free Perimeter Dimming',
+          summary: 'Recessed ceiling luminaires fade off completely, perimeter cove lighting dims to a soft 15% amber glow, and blackout shades close.',
+          temp: '2200K (15%)', shades: '100% Blackout', hvac: '20.5°C Quiet', circuits: '2 / 8 Active', sceneClass: 'scene-cinema'
+        },
+        goodnight: {
+          clock: '11:15 PM', hvacBig: '23°C', kelvinChip: 'Night Setback', activeLabel: 'Goodnight Mode',
+          heading: 'Goodnight Scene Active', circuitBadge: 'Standby Loads & Locks Secured',
+          summary: 'Non-essential circuits and idle standby loads power down, perimeter locks engage automatically, and climate transitions to a sleep curve.',
+          temp: 'Off / Path 5%', shades: '100% Closed', hvac: '23.0°C Sleep', circuits: '1 / 8 Active', sceneClass: 'scene-goodnight'
+        },
+        away: {
+          clock: '02:30 PM', hvacBig: '26°C', kelvinChip: 'Eco Guard', activeLabel: 'Away Mode',
+          heading: 'Away • Eco & Security Active', circuitBadge: 'Solar Shield & Vampire Cutoff',
+          summary: 'Motorized shades lower against peak afternoon solar heat gain, HVAC scales back in vacant zones, and perimeter security arms.',
+          temp: '0% • All Off', shades: '85% Solar Block', hvac: '26.0°C Eco', circuits: '0 / 8 Active', sceneClass: 'scene-away'
+        }
+      };
+
+      const modeButtons = document.querySelectorAll('.mode-btn');
+      const simCard = document.getElementById('simRoomStateCard');
+      modeButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const cfg = modes[btn.getAttribute('data-mode')];
+          if (!cfg) return;
+          modeButtons.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          document.getElementById('simClockDisplay').textContent = cfg.clock;
+          document.getElementById('simHvacBig').textContent = cfg.hvacBig;
+          document.getElementById('simKelvinChip').textContent = cfg.kelvinChip;
+          document.getElementById('simActiveSceneLabel').textContent = cfg.activeLabel;
+          document.getElementById('simStateHeading').textContent = cfg.heading;
+          document.getElementById('simCircuitStatus').textContent = cfg.circuitBadge;
+          document.getElementById('simStateSummary').textContent = cfg.summary;
+          document.getElementById('readoutTemp').textContent = cfg.temp;
+          document.getElementById('readoutShades').textContent = cfg.shades;
+          document.getElementById('readoutHvac').textContent = cfg.hvac;
+          document.getElementById('readoutCircuits').textContent = cfg.circuits;
+          simCard.className = `scene-state-card ${cfg.sceneClass}`;
+        });
+      });
+
+      // Energy Savings Calculator
+      const sqftSlider = document.getElementById('sqftSlider');
+      const sqftDisplay = document.getElementById('sqftDisplay');
+      const chkOccupancy = document.getElementById('chkOccupancy');
+      const chkDaylight = document.getElementById('chkDaylight');
+      const chkStandby = document.getElementById('chkStandby');
+      const estSavingsPercent = document.getElementById('estSavingsPercent');
+      const estKwhSaved = document.getElementById('estKwhSaved');
+
+      function updateSavings() {
+        const sqft = parseInt(sqftSlider.value, 10);
+        sqftDisplay.textContent = `${sqft.toLocaleString()} sq. ft.`;
+        let pct = 4;
+        if (chkOccupancy.checked) pct += 10;
+        if (chkDaylight.checked) pct += 8;
+        if (chkStandby.checked) pct += 6;
+        const savedKwh = Math.round(sqft * 0.5 * (pct / 100));
+        estSavingsPercent.textContent = `${pct}%`;
+        estKwhSaved.textContent = `~${savedKwh.toLocaleString()} kWh`;
+      }
+      [sqftSlider, chkOccupancy, chkDaylight, chkStandby].forEach(el => {
+        el.addEventListener('input', updateSavings);
+        el.addEventListener('change', updateSavings);
+      });
+
+      // Contact Form
+      const form = document.getElementById('consultationForm');
+      const confirmBox = document.getElementById('formConfirmation');
+      const confirmMsg = document.getElementById('confirmationMsg');
+      const resetBtn = document.getElementById('resetFormBtn');
+
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        const name = document.getElementById('clientName').value.trim();
+        const service = document.getElementById('serviceType').value;
+        confirmMsg.textContent = `Thank you, ${name}. Aurixon Automation has logged your inquiry for ${service} for follow-up.`;
+        form.classList.add('hidden');
+        confirmBox.classList.remove('hidden');
+      });
+
+      resetBtn.addEventListener('click', () => {
+        form.reset();
+        confirmBox.classList.add('hidden');
+        form.classList.remove('hidden');
+      });
+    });
+  </script>
+</body>
+</html>
